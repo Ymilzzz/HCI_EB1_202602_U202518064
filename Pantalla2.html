@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruta Fácil - Consulta de Saldo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="phone-container">
+    <!-- Encabezado con decoración de carros en la parte superior -->
+    <header class="header">
+      <div class="car-deco" aria-hidden="true">🚗 🚌 🚕 🚐 🚗</div>
+      <h1>Ruta Fácil</h1>
+      <div class="tab-bar">
+        <span class="tab-active">Pantalla de consulta de saldo</span>
+      </div>
+    </header>
+
+    <main class="main-content center-stack">
+      <!-- 3 botones rectangulares posicionados en el medio -->
+      <div class="action-blocks">
+        <!-- Botón 1: Turquesa -->
+        <div class="block-item">
+          <button type="button" class="rect-btn btn-turquesa" onclick="mostrarSaldoRapido()">
+            Consulta Saldo
+          </button>
+          <p class="block-desc">Revisa cuánto dinero tienes en tu tarjeta del Metropolitano o Tren.</p>
+        </div>
+
+        <!-- Botón 2: Verde -->
+        <div class="block-item">
+          <button type="button" class="rect-btn btn-verde" onclick="iniciarRecarga()">
+            Recarga
+          </button>
+          <p class="block-desc">Añade saldo al instante sin hacer colas en la estación.</p>
+        </div>
+
+        <!-- Botón 3: Rojo -->
+        <div class="block-item">
+          <button type="button" class="rect-btn btn-rojo" onclick="activarConsultaIA()">
+            Consulta IA
+          </button>
+          <p class="block-desc">Pregunta a nuestro asistente inteligente sobre tu saldo y tarifas.</p>
+        </div>
+      </div>
+
+      <!-- Prevención de errores: aviso antes de confirmar recarga -->
+      <div id="recarga-confirm-box" class="confirm-box hidden">
+        <p>¿Confirmas recargar <strong>S/ 10.00</strong> a tu tarjeta?</p>
+        <div class="confirm-actions">
+          <button type="button" class="btn-verde-sm" onclick="confirmarRecarga()">Confirmar</button>
+          <button type="button" class="btn-outline-sm" onclick="cancelarRecarga()">Cancelar</button>
+        </div>
+      </div>
+
+      <!-- Simulación de IA: Chat "Consultante" -->
+      <section id="chat-consultante" class="ia-chat-box hidden">
+        <div class="ia-header-row">
+          <strong>Chat: Consultante</strong>
+          <span class="ia-tag">Simulación de IA</span>
+        </div>
+        <div class="chat-bubble-user">Seleccionaste: Consulta IA</div>
+        <div class="chat-bubble-ai">
+          <p id="saldo-aleatorio-texto" class="saldo-highlight">CUENTAS CON ESTE SALDO: S/ 0.00</p>
+          <button type="button" class="rect-btn btn-verde btn-sm-full" onclick="iniciarRecarga()">
+            RECARGAR
+          </button>
+        </div>
+        <!-- Sección de abrir chat con ayudante -->
+        <div class="helper-chat-section">
+          <button type="button" class="btn-helper-link" onclick="abrirChatAyudante()">
+            💬 Abrir chat con ayudante
+          </button>
+          <p id="ayudante-status" class="helper-reply hidden">
+            Ayudante Rutín conectado: ¿Necesitas ayuda con estaciones de tren o tarifas de bus?
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Botón ayudante/guía de color amarillo -->
+    <button type="button" class="mascot-btn" onclick="toggleMascotHelp()" aria-label="Ayudante Guía">
+      🐥 <span>Guía IA</span>
+    </button>
+
+    <div id="mascot-bubble" class="mascot-bubble hidden">
+      <p><strong>Guía Rutín:</strong> Presiona el botón rojo <em>Consulta IA</em> para ver tu saldo y recargar rápido.</p>
+      <button type="button" class="btn-close-bubble" onclick="toggleMascotHelp()">Cerrar</button>
+    </div>
+
+    <!-- Menú inferior consistente -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item">Pantalla 1</a>
+      <a href="pantalla2.html" class="nav-item active">Pantalla 2</a>
+      <a href="pantalla3.html" class="nav-item">Pantalla 3</a>
+    </nav>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

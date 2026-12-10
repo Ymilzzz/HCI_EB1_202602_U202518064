@@ -1,0 +1,744 @@
+/* =========================================================
+   PALETA 60-30-10 RUTA FÁCIL
+   60% Dominante: Turquesa #30D5C8 (fondo, botones principales, decoración)
+   30% Secundario: Verde #008000 (encabezados, tarjetas, menú, botones secundarios)
+   10% Acento: Amarillo #FFFF00 (Mascota asistente IA)
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+  background-color: #1f2928;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* Contenedor tipo celular (max-width 420px, centrado) */
+.phone-container {
+  width: 100%;
+  max-width: 420px;
+  background-color: #30D5C8; /* 60% Turquesa */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-bottom: 72px; /* Espacio para menú inferior fijo */
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Encabezado (30% Verde) */
+.header {
+  background-color: #008000;
+  color: #ffffff;
+  padding: 14px 16px;
+  text-align: center;
+  border-bottom: 3px solid #005c00;
+}
+
+.header h1 {
+  font-size: 1.35rem;
+  letter-spacing: 0.5px;
+}
+
+.status-badge {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  background-color: #30D5C8;
+  color: #003300;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+.main-content {
+  padding: 14px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================================
+   PANTALLA 1: MAPA, RUTAS Y SUGERENCIA IA
+   ========================================================= */
+.map-box {
+  background-color: #ffffff;
+  border: 3px solid #008000;
+  border-radius: 12px;
+  padding: 8px;
+  position: relative;
+}
+
+.map-legend {
+  display: flex;
+  gap: 12px;
+  font-size: 0.78rem;
+  font-weight: bold;
+  color: #222;
+  margin-bottom: 4px;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+
+.dot.red { background-color: #e53935; }
+.dot.blue { background-color: #1e88e5; }
+
+.route-svg {
+  width: 100%;
+  height: 115px;
+  background-color: #f4fbfa;
+  border-radius: 8px;
+}
+
+/* Sección "Selecciona tu ruta" alineada a la izquierda */
+.section-title-left {
+  text-align: left;
+  width: 100%;
+}
+
+.section-title-left h2 {
+  font-size: 1.1rem;
+  color: #003d00;
+  font-weight: 800;
+}
+
+/* Tarjeta Simulación IA */
+.ia-card {
+  background-color: #008000; /* 30% Verde */
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 12px;
+  border: 2px solid #FFFF00;
+}
+
+.ia-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.ia-tag {
+  background-color: #FFFF00; /* 10% Acento */
+  color: #000000;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 6px;
+  text-transform: uppercase;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: #d8ffdb;
+  text-decoration: underline;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.ia-message {
+  font-size: 0.95rem;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.ia-detail {
+  background-color: #005900;
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  margin-bottom: 8px;
+}
+
+.ia-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-secondary-sm {
+  background-color: #30D5C8;
+  color: #002b27;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.btn-outline-sm {
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+/* Lista de rutas */
+.routes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.route-card {
+  background-color: #008000; /* 30% Verde */
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.route-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.route-icon {
+  font-size: 1.4rem;
+}
+
+.route-sub {
+  font-size: 0.75rem;
+  color: #d4f7d4;
+}
+
+.route-metrics {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  margin-right: 6px;
+}
+
+.metric-time {
+  font-weight: bold;
+  font-size: 0.92rem;
+  color: #FFFF00;
+}
+
+.metric-dist {
+  font-size: 0.78rem;
+}
+
+.btn-choose {
+  background-color: #30D5C8; /* 60% Turquesa botón principal */
+  color: #002623;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.feedback-box {
+  background-color: #ffffff;
+  border: 2px solid #008000;
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #004d00;
+}
+
+.btn-edit {
+  background-color: #008000;
+  color: #ffffff;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* =========================================================
+   PANTALLA 2: SALDO, RECARGA Y CHAT CONSULTANTE
+   ========================================================= */
+.car-deco {
+  background-color: #30D5C8;
+  color: #003300;
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 1rem;
+  margin-bottom: 6px;
+  letter-spacing: 4px;
+}
+
+.tab-bar {
+  margin-top: 8px;
+}
+
+.tab-active {
+  display: inline-block;
+  background-color: #30D5C8;
+  color: #002b27;
+  font-weight: bold;
+  font-size: 0.85rem;
+  padding: 5px 14px;
+  border-radius: 16px;
+}
+
+.center-stack {
+  justify-content: center;
+}
+
+.action-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.block-item {
+  background-color: #ffffff;
+  padding: 12px;
+  border-radius: 12px;
+  border: 2px solid #008000;
+  text-align: center;
+}
+
+.rect-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-turquesa {
+  background-color: #30D5C8;
+  color: #002925;
+  border: 2px solid #008000;
+}
+
+.btn-verde {
+  background-color: #008000;
+  color: #ffffff;
+}
+
+.btn-rojo {
+  background-color: #d32f2f;
+  color: #ffffff;
+}
+
+.block-desc {
+  margin-top: 6px;
+  font-size: 0.82rem;
+  color: #222222;
+}
+
+.confirm-box {
+  background-color: #ffffff;
+  border: 3px solid #008000;
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.btn-verde-sm {
+  background-color: #008000;
+  color: #ffffff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.confirm-box .btn-outline-sm {
+  color: #008000;
+  border-color: #008000;
+}
+
+/* Chat Consultante IA */
+.ia-chat-box {
+  background-color: #008000;
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 12px;
+  border: 2px solid #FFFF00;
+}
+
+.chat-bubble-user {
+  background-color: #005900;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  margin: 8px 0;
+}
+
+.chat-bubble-ai {
+  background-color: #ffffff;
+  color: #000000;
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.saldo-highlight {
+  font-size: 1rem;
+  font-weight: 900;
+  color: #006600;
+  margin-bottom: 10px;
+}
+
+.btn-sm-full {
+  padding: 10px;
+  font-size: 0.95rem;
+}
+
+.helper-chat-section {
+  margin-top: 10px;
+  border-top: 1px solid #4ca64c;
+  padding-top: 8px;
+  text-align: center;
+}
+
+.btn-helper-link {
+  background-color: #FFFF00;
+  color: #000000;
+  border: none;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.helper-reply {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  background-color: #004d00;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+/* =========================================================
+   PANTALLA 3: BAJA FAMILIARIDAD DIGITAL (ALTO CONTRASTE)
+   ========================================================= */
+.high-contrast-mode {
+  padding-bottom: 85px;
+}
+
+.header-large h1 {
+  font-size: 1.75rem;
+  letter-spacing: 1.5px;
+}
+
+.tutorial-layout {
+  gap: 14px;
+}
+
+.auth-large-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-xl {
+  width: 100%;
+  padding: 16px;
+  font-size: 1.3rem;
+  font-weight: 900;
+  border-radius: 12px;
+  cursor: pointer;
+  border: 3px solid #000000;
+}
+
+.step-container {
+  background-color: #ffffff;
+  border: 3px solid #000000;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.step-text {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #000000;
+  margin-bottom: 8px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 14px;
+  background-color: #d9d9d9;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: #008000;
+  transition: width 0.25s ease;
+}
+
+.step-desc-xl {
+  font-size: 1.08rem;
+  line-height: 1.4;
+  color: #000000;
+}
+
+.step-nav-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-nav-xl {
+  flex: 1;
+  padding: 14px;
+  font-size: 1.15rem;
+  font-weight: 900;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 3px solid #000000;
+}
+
+.btn-outline-xl {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.btn-help-xl {
+  width: 100%;
+  padding: 14px;
+  font-size: 1.2rem;
+  font-weight: 900;
+  background-color: #008000;
+  color: #ffffff;
+  border: 3px solid #000000;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.mascot-explain-card {
+  background-color: #ffffff;
+  border: 3px solid #000000;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.btn-mascot-inline {
+  width: 100%;
+  background-color: #FFFF00; /* 10% Acento Amarillo */
+  color: #000000;
+  font-size: 1.15rem;
+  font-weight: 900;
+  padding: 12px;
+  border: 3px solid #000000;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+.mascot-explain-text {
+  font-size: 1.02rem;
+  color: #000000;
+  line-height: 1.35;
+}
+
+.voice-ia-box {
+  background-color: #008000;
+  border: 3px solid #000000;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-mic-xl {
+  width: 100%;
+  padding: 16px;
+  font-size: 1.2rem;
+  font-weight: 900;
+  background-color: #FFFF00;
+  color: #000000;
+  border: 3px solid #000000;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.voice-panel {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 12px;
+  color: #000000;
+}
+
+.voice-status {
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.suggested-activities {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.suggested-activities button {
+  width: 100%;
+  text-align: left;
+  padding: 10px;
+  font-size: 1.02rem;
+  font-weight: bold;
+  background-color: #30D5C8;
+  color: #000000;
+  border: 2px solid #000000;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.activity-feedback {
+  background-color: #e8f5e9;
+  border: 2px solid #008000;
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.btn-stop-voice {
+  width: 100%;
+  padding: 12px;
+  font-size: 1.1rem;
+  font-weight: 900;
+  background-color: #d32f2f;
+  color: #ffffff;
+  border: 2px solid #000000;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* =========================================================
+   MASCOTA FLOTANTE (10% AMARILLO) Y MENÚ INFERIOR (30% VERDE)
+   ========================================================= */
+.mascot-btn {
+  position: fixed;
+  bottom: 72px;
+  right: calc(50% - 195px);
+  background-color: #FFFF00; /* 10% Acento */
+  color: #000000;
+  border: 3px solid #000000;
+  border-radius: 30px;
+  padding: 8px 14px;
+  font-weight: 900;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  z-index: 20;
+}
+
+@media (max-width: 420px) {
+  .mascot-btn {
+    right: 14px;
+  }
+}
+
+.mascot-bubble {
+  position: fixed;
+  bottom: 125px;
+  right: calc(50% - 195px);
+  width: 270px;
+  background-color: #FFFF00;
+  color: #000000;
+  border: 3px solid #000000;
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 0.85rem;
+  z-index: 25;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 420px) {
+  .mascot-bubble {
+    right: 14px;
+  }
+}
+
+.btn-close-bubble {
+  margin-top: 6px;
+  background-color: #000000;
+  color: #FFFF00;
+  border: none;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+/* Menú inferior enlazado entre las 3 pantallas */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  max-width: 420px;
+  background-color: #008000; /* 30% Verde */
+  display: flex;
+  border-top: 3px solid #005200;
+  z-index: 30;
+}
+
+.nav-item {
+  flex: 1;
+  text-align: center;
+  padding: 16px 4px;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.9rem;
+  border-right: 1px solid #006600;
+}
+
+.nav-item:last-child {
+  border-right: none;
+}
+
+.nav-item.active {
+  background-color: #FFFF00;
+  color: #000000;
+}
+
+.bottom-nav-icons .nav-item {
+  padding: 10px 4px;
+  font-size: 0.95rem;
+}

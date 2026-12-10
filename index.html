@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruta Fácil - Mis Rutas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="phone-container">
+    <!-- Encabezado (30% Verde) -->
+    <header class="header">
+      <h1>Mis Rutas</h1>
+      <span class="status-badge">GPS Activo</span>
+    </header>
+
+    <main class="main-content">
+      <!-- Mapa de ruta con camino de tránsito (rojo: tráfico, azul: sin tráfico) -->
+      <section class="map-box" aria-label="Mapa de tránsito">
+        <div class="map-legend">
+          <span class="dot red"></span> Tráfico
+          <span class="dot blue"></span> Libre
+        </div>
+        <svg viewBox="0 0 340 130" class="route-svg">
+          <!-- Calles secundarias decorativas -->
+          <line x1="0" y1="35" x2="340" y2="35" stroke="#d0ece9" stroke-width="6"/>
+          <line x1="90" y1="0" x2="90" y2="130" stroke="#d0ece9" stroke-width="6"/>
+          <line x1="250" y1="0" x2="250" y2="130" stroke="#d0ece9" stroke-width="6"/>
+          <!-- Tramo con tráfico (Rojo) -->
+          <path d="M 25 105 L 120 105 L 160 65" fill="none" stroke="#e53935" stroke-width="7" stroke-linecap="round"/>
+          <!-- Tramo libre (Azul) -->
+          <path d="M 160 65 L 230 65 L 310 25" fill="none" stroke="#1e88e5" stroke-width="7" stroke-linecap="round"/>
+          <!-- Puntos Origen y Destino -->
+          <circle cx="25" cy="105" r="7" fill="#008000"/>
+          <circle cx="310" cy="25" r="7" fill="#FFFF00" stroke="#000" stroke-width="2"/>
+        </svg>
+      </section>
+
+      <!-- Sección "Selecciona tu ruta" alineada a la parte superior izquierda -->
+      <div class="section-title-left">
+        <h2>Selecciona tu ruta</h2>
+      </div>
+
+      <!-- Tarjeta de Simulación de IA (Principios HCI: Revelación, Autonomía, Visibilidad) -->
+      <section id="ia-suggestion-card" class="ia-card">
+        <div class="ia-header-row">
+          <span class="ia-tag">Simulación de IA</span>
+          <button type="button" class="btn-link" onclick="desactivarSugerencias()">Desactivar sugerencias</button>
+        </div>
+        <p class="ia-message">"Hoy a las 7 pm la ruta a la cancha suele estar libre"</p>
+        
+        <!-- Revelación progresiva: dato oculto hasta que el usuario lo pida -->
+        <p id="ia-route-data" class="ia-detail hidden">
+          Dato de ruta: Av. Javier Prado tiene 75% menos congestión entre 6:45 pm y 7:30 pm (ahorro de 14 min).
+        </p>
+
+        <div class="ia-actions">
+          <button type="button" class="btn-secondary-sm" onclick="toggleRutaDato()">¿Por qué me sugieres esto?</button>
+          <button type="button" class="btn-outline-sm" onclick="ocultarSugerencia()">No me interesa</button>
+        </div>
+      </section>
+
+      <!-- 3 tipos de rutas: Carro, Bus, Caminando -->
+      <section class="routes-list">
+        <!-- Opción Carro -->
+        <article class="route-card">
+          <div class="route-info">
+            <span class="route-icon">🚗</span>
+            <div>
+              <strong>Carro</strong>
+              <p class="route-sub">Vía Expresa</p>
+            </div>
+          </div>
+          <div class="route-metrics">
+            <span class="metric-time">18 min</span>
+            <span class="metric-dist">6.2 km</span>
+          </div>
+          <button type="button" class="btn-choose" onclick="elegirRuta('Carro (18 min - 6.2 km)')">Elegir</button>
+        </article>
+
+        <!-- Opción Bus -->
+        <article class="route-card">
+          <div class="route-info">
+            <span class="route-icon">🚌</span>
+            <div>
+              <strong>Bus</strong>
+              <p class="route-sub">Corredor / Metropolitano</p>
+            </div>
+          </div>
+          <div class="route-metrics">
+            <span class="metric-time">25 min</span>
+            <span class="metric-dist">6.5 km</span>
+          </div>
+          <button type="button" class="btn-choose" onclick="elegirRuta('Bus (25 min - 6.5 km)')">Elegir</button>
+        </article>
+
+        <!-- Opción Caminando -->
+        <article class="route-card">
+          <div class="route-info">
+            <span class="route-icon">🚶</span>
+            <div>
+              <strong>Caminando</strong>
+              <p class="route-sub">Ruta peatonal segura</p>
+            </div>
+          </div>
+          <div class="route-metrics">
+            <span class="metric-time">48 min</span>
+            <span class="metric-dist">3.8 km</span>
+          </div>
+          <button type="button" class="btn-choose" onclick="elegirRuta('Caminando (48 min - 3.8 km)')">Elegir</button>
+        </article>
+      </section>
+
+      <!-- Confirmación visual con botón Editar (Prevención de errores y Autonomía) -->
+      <div id="route-feedback" class="feedback-box hidden">
+        <span id="route-feedback-text"></span>
+        <button type="button" class="btn-edit" onclick="cancelarRuta()">Editar</button>
+      </div>
+    </main>
+
+    <!-- Botón Mascota IA de Ayuda (10% Acento Amarillo) -->
+    <button type="button" class="mascot-btn" onclick="toggleMascotHelp()" aria-label="Ayuda Mascota IA">
+      🐥 <span>Ayuda IA</span>
+    </button>
+
+    <!-- Globo de ayuda de la mascota -->
+    <div id="mascot-bubble" class="mascot-bubble hidden">
+      <p><strong>¡Hola! Soy Rutín:</strong> Toca <em>Elegir</em> en el transporte que prefieras. La línea azul indica calles libres.</p>
+      <button type="button" class="btn-close-bubble" onclick="toggleMascotHelp()">Cerrar</button>
+    </div>
+
+    <!-- Menú inferior consistente -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item active">Pantalla 1</a>
+      <a href="pantalla2.html" class="nav-item">Pantalla 2</a>
+      <a href="pantalla3.html" class="nav-item">Pantalla 3</a>
+    </nav>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
